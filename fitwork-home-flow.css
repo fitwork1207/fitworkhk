@@ -2,6 +2,7 @@
 @font-face{
   font-family:FitWork Manrope;src:url('/fitwork-manrope-latin.woff2') format('woff2');
   font-style:normal;font-weight:400 800;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 .fit40.fc-home{
   --flow-forest:#152d24;--flow-green:#25513d;--flow-cream:#f8f3e9;
@@ -170,6 +171,7 @@
 }
 .fit40.fc-home #about figure{border-radius:clamp(12px,1.5vw,23px);border:1px solid #e6eddb52}
 .fit40.fc-home #about .about-copy{min-width:0;padding:clamp(16px,4vw,61px);padding-inline-end:0}
+.fit40.fc-home #about .actions{padding:0}
 .fit40.fc-home #about .trust li{border-color:#e3f0e84f}
 .fit40.fc-home #about .trust span{color:var(--flow-soft)}
 .fit40.fc-home #about .outline{color:var(--flow-paper);border-color:#bdccbf}
@@ -221,6 +223,7 @@
 }
 @media(prefers-reduced-motion:reduce){
   .fit40.fc-home .hero::before{animation:none!important}
-  .fit40.fc-home :is(.hero-photo img,.fc-facts::after,.pill,.class-card,.journal-card,.fc-studio-grid a){transform:none!important}
+  .fit40.fc-home .fc-facts::after,
+  .fit40.fc-home :is(.hero-photo img,.pill,.class-card,.journal-card,.fc-studio-grid a){transform:none!important}
   .fit40.fc-home :is(.class-card,.journal-card) img{transform:none!important}
 }
