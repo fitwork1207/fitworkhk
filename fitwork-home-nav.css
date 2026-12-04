@@ -20,7 +20,7 @@
   .fw-home-header .top-menu summary {min-height: 44px; align-content: center; padding-inline-start: 10px;}
   .fw-home-header .top-menu nav {max-height: 65vh; overflow:auto;}
   .fit40 .bottom {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(84px, 1.6fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 2px;
     padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px));
   }

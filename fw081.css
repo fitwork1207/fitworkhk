@@ -18,3 +18,32 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .fit-contact-form :is(select,textarea){font:inherit;width:100%;padding:9px;border:1px solid #b8a47e;border-radius:6px;margin-top:3px;background:white;color:#302b20}
 .fit-contact-form textarea{resize:vertical;min-height:72px}.fit-contact-form button{cursor:pointer;width:max-content}
 @media(max-width:540px){.fit-posters{gap:8px}.fit-poster figcaption{font-size:12px}}
+
+
+/* Mobile navigation follows the homepage's quiet, text-first treatment. */
+@media(max-width:740px){
+  nav.bottomnav{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:2px;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));background:#fffaf2;border-top:1px solid #e1d4b8;color:#302b20;-webkit-backdrop-filter:none;backdrop-filter:none}
+  nav.bottomnav > a{display:grid;place-content:center;line-height:1.25;font-size:0;min-height:44px;padding-inline:4px}
+  nav.bottomnav > a span{display:block;font-size:12px;font-weight:750;margin:0}
+  nav.bottomnav > a:last-child{border-radius:999px;background:#ffde59;color:#241d0d}
+  nav.bottomnav > a:last-child span::after{content:" ↗"}
+  nav.bottomnav > a[aria-current="page"] span{font-weight:850;text-decoration:underline;text-decoration-color:#94711d;text-underline-offset:4px}
+  body:has(nav.bottomnav){padding-bottom:calc(59px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Timetable can show the original posters or the filterable list. */
+.fit-schedule-views{display:flex;gap:7px;padding:5px;width:fit-content;max-width:100%;border:1px solid #e2d4b3;background:#f5ecdf;border-radius:14px;margin:0 0 16px}
+.fit-schedule-views button,.fit-photo-studios button{font:inherit;color:#302b20;font-weight:750;min-height:44px;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:9px;padding:7px 13px}
+.fit-schedule-views button[aria-pressed="true"]{background:#ffde59;border-color:#a17d17}
+.fit-photo-studios{display:flex;gap:8px;margin:12px 0 14px}
+.fit-photo-studios button{border-color:#d1bd90;min-width:72px}
+.fit-photo-studios button[aria-pressed="true"]{background:#3c311b;border-color:#3c311b;color:#fffaf2}
+.fit-schedule-views[hidden],.fit-photo-studios[hidden],#fit-list-view[hidden],#fit-photo-view[hidden],#fit-photo-view figure[hidden]{display:none!important}
+#fit-photo-view{margin-bottom:0}
+#fit-photo-view .fit-posters{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+#fit-photo-view .fit-poster img{height:auto;aspect-ratio:auto;object-fit:contain;background:#fff}
+#fit-photo-view .fit-poster figcaption{font-weight:700}
+#fit-photo-view .fit-poster a{display:block}
+.fit-schedule-switch.wrap{padding-block:4px 0}
+#fit-photo-view .help{margin:0}
+@media(max-width:540px){.fit-schedule-views{width:100%}.fit-schedule-views button{flex:1}#fit-photo-view .fit-posters{grid-template-columns:minmax(0,1fr)}}
