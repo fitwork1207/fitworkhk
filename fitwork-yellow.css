@@ -1,0 +1,13 @@
+/* Alternate FitWork 4.0 colourway: the original logo's most frequent yellow is #FFDE59. */
+.fit40.brand-yellow{--brand-yellow:#ffde59;--forest:#302b20;--olive:#65532f;--text:#2c281d;--muted:#5d5443;--rule:#e1d4b8}
+.fit40.brand-yellow .green,.fit40.brand-yellow .bottom a:last-child{background:var(--brand-yellow);color:#241d0d;border-color:#a17d17}
+.fit40.brand-yellow .green:hover,.fit40.brand-yellow .bottom a:last-child:hover{background:#f3ca3a}
+.fit40.brand-yellow .outline{border-color:#856826}
+.fit40.brand-yellow .kicker i{background:#b38a18}
+.fit40.brand-yellow .wordmark i{color:#946f11}
+.fit40.brand-yellow .hero-label,.fit40.brand-yellow .about figcaption{background:#3c311b;color:#fff6d4}
+.fit40.brand-yellow .week-card{box-shadow:inset 3px 0 #b78d20}
+.fit40.brand-yellow .week-card:nth-child(even){box-shadow:inset 3px 0 #b47755}
+.fit40.brand-yellow .class-card{background:#5a4b32}
+.fit40.brand-yellow .class-card::after{background:linear-gradient(transparent 32%,#271e15e8)}
+.fit40.brand-yellow a:focus-visible,.fit40.brand-yellow summary:focus-visible{outline-color:#967117}
