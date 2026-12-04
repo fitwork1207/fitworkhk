@@ -60,7 +60,8 @@
 .fc-contact .fit-release{background:var(--fw-card)}
 @media (hover:hover) and (pointer:fine){.fc-studio-grid a:hover{transform:translateY(-2px)}}
 @media(max-width:740px){
- .fw-corp{padding-bottom:calc(59px + env(safe-area-inset-bottom,0px))}
+ .fw-corp{padding-bottom:0}
+ html:has(body.fw-corp){scroll-padding-bottom:calc(57px + env(safe-area-inset-bottom,0px))}
  .fc-header .fc-top,.fc-footer-inner,.fc-footline{width:calc(100% - 24px)}
  .fc-top{grid-template-columns:1fr auto;min-height:58px}
  .fc-brand{font-size:25px}
@@ -71,7 +72,7 @@
  .fc-menu nav{position:absolute;inset:100% 0 auto auto;min-width:164px;padding:6px;border:1px solid var(--fw-border);border-radius:10px;box-shadow:0 10px 30px #392a1e22;background:var(--fw-card);display:grid;max-height:65vh;overflow:auto}
  .fc-menu nav a{padding:8px 10px;min-height:42px;font-size:14px;font-weight:720;color:var(--fw-ink);text-decoration:none}
  .fc-menu nav a[aria-current="page"]{background:#f7ebcc;border-radius:7px}
- .fc-bottom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;position:fixed;z-index:35;inset:auto 0 0;padding:6px max(9px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(9px,env(safe-area-inset-left,0px));border-top:1px solid var(--fw-border);background:var(--fw-card);text-align:center}
+ .fc-bottom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;position:-webkit-sticky;position:sticky;z-index:35;bottom:0;padding:6px max(9px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(9px,env(safe-area-inset-left,0px));border-top:1px solid var(--fw-border);background:var(--fw-card);text-align:center}
  .fc-bottom a{display:grid;place-items:center;min-height:44px;white-space:nowrap;font-size:12px;font-weight:750;color:var(--fw-ink);text-decoration:none}
  .fc-bottom a[aria-current="page"]{font-weight:850;text-decoration:underline;text-decoration-color:#94711d;text-underline-offset:4px}
  .fc-bottom a:last-child{background:var(--fw-gold);color:#29210e;border-radius:999px}
