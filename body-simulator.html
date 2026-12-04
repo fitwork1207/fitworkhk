@@ -198,8 +198,29 @@
       ellipsoid(figure,shoeSole,ankleX,.068,.13,.105,.035,.215);
     }
   }
-  function sync(field,source){const number=q('#fw-'+field),range=q('#fw-'+field+'-range');let value=Number(source.value);if(!Number.isFinite(value))return;value=clamp(value,Number(range.min),Number(range.max));number.value=value;range.value=value;if(scene)buildFigure();else updateBmi()}
-  function init(){if(!window.THREE||!THREE.OrbitControls){loading.style.display='none';error.style.display='grid';return}try{
+  let fallbackGroup=null, angle2D='front';
+  function refresh(){
+    if(scene&&renderer&&controls){buildFigure();return;}
+    const bmi=updateBmi();if(!fallbackGroup)return;
+    const height=clamp(Number(heightInput.value)||165,120,210);
+    const sy=.75+(height-120)/90*.40;
+    const sx=(angle2D==='side'?.56:1)*clamp(.86+(bmi-15)*.015,.74,1.32);
+    fallbackGroup.setAttribute('transform','translate(101 258) scale('+sx.toFixed(3)+' '+sy.toFixed(3)+') translate(-101 -258)');
+    fallbackGroup.querySelector('#fw-fallback-headmark').setAttribute('opacity',angle2D==='back'?'0':'1');
+    fallbackGroup.querySelector('#fw-fallback-top').setAttribute('fill',gender==='female'?'#695232':'#374455');
+  }
+  function showFallback(){
+    if(frame)cancelAnimationFrame(frame);
+    renderer?.domElement?.remove();scene=null;renderer=null;controls=null;
+    loading.style.display='none';error.style.display='none';
+    const layer=document.createElement('div');layer.id='fw-2d-fallback';
+    layer.style.cssText='position:absolute;inset:0;display:grid;place-items:center;padding:17px 18px 52px;box-sizing:border-box;pointer-events:none';
+    layer.setAttribute('role','img');layer.setAttribute('aria-label','2D 身形輪廓示意，並非個人身材預測');
+    layer.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 285" aria-hidden="true" style="width:min(68%,19rem);height:100%;max-height:360px"><defs><linearGradient id="fws" x2="1" y2="1"><stop stop-color="#d2b88b"/><stop offset="1" stop-color="#ac9065"/></linearGradient></defs><ellipse cx="101" cy="263" rx="50" ry="7" fill="#745e3d" opacity=".17"/><g id="fw-fallback-figure"><ellipse cx="101" cy="42" rx="19" ry="23" fill="url(#fws)"/><path id="fw-fallback-headmark" d="M89 41h5m14 0h5" stroke="#594c38" stroke-width="2" stroke-linecap="round"/><path d="M74 78Q61 112 55 153m73-75q15 34 20 75M86 151l-3 99m33-99l3 99" fill="none" stroke="url(#fws)" stroke-width="15" stroke-linecap="round"/><path id="fw-fallback-top" fill="#695232" d="M82 67q19 10 38 0l17 18-11 35 5 33q-30 11-60 0l5-33-11-35z"/><path d="M73 150q28 7 56 0l-2 31-23 1-3-12-4 12-22-1z" fill="#342b20"/><path d="M75 253h13m26 0h14" stroke="#494137" stroke-width="10" stroke-linecap="round"/></g></svg><span style="position:absolute;bottom:54px;padding:.32rem .7rem;border-radius:99px;color:#3b2d1b;background:#fff8dd;font:600 12px system-ui">2D 備用示意 · 此裝置未能啟動 3D</span>';
+    stage.append(layer);fallbackGroup=layer.querySelector('#fw-fallback-figure');refresh();
+  }
+  function sync(field,source){const number=q('#fw-'+field),range=q('#fw-'+field+'-range');let value=Number(source.value);if(!Number.isFinite(value))return;value=clamp(value,Number(range.min),Number(range.max));number.value=value;range.value=value;refresh()}
+  function init(){if(!window.THREE||!THREE.OrbitControls){showFallback();return}try{
     scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.6,6.6);
     renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.insertBefore(renderer.domElement,stage.firstChild);
     scene.add(new THREE.HemisphereLight(0xffffff,0x7697bd,2.2));
@@ -209,11 +230,11 @@
     controls=new THREE.OrbitControls(camera,renderer.domElement);controls.target.set(0,1.45,0);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=4.1;controls.maxDistance=9;controls.minPolarAngle=.7;controls.maxPolarAngle=2.05;controls.update();
     const resize=()=>{const rect=stage.getBoundingClientRect();const width=Math.max(1,rect.width),height=Math.max(1,rect.height);camera.aspect=width/height;camera.updateProjectionMatrix();renderer.setSize(width,height,false)};resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
     buildFigure();loading.style.display='none';const animate=()=>{frame=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)};animate();
-  }catch(e){console.error('FitWork 3D',e);loading.style.display='none';error.style.display='grid'}}
-  root.querySelectorAll('[data-gender]').forEach(button=>button.addEventListener('click',()=>{gender=button.dataset.gender;root.querySelectorAll('[data-gender]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));if(scene)buildFigure()}));
+  }catch(e){console.warn('FitWork 3D unavailable; 2D preview active.');showFallback()}}
+  root.querySelectorAll('[data-gender]').forEach(button=>button.addEventListener('click',()=>{gender=button.dataset.gender;root.querySelectorAll('[data-gender]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));refresh()}));
   ['height','weight'].forEach(field=>{q('#fw-'+field).addEventListener('change',e=>sync(field,e.target));q('#fw-'+field+'-range').addEventListener('input',e=>sync(field,e.target))});
-  q('#fw-calculate').addEventListener('click',()=>{if(scene)buildFigure();else updateBmi();q('#fw-result').hidden=false;q('#fw-next').hidden=false;q('#fw-result').scrollIntoView({behavior:'smooth',block:'nearest'})});
-  root.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{if(!controls)return;const view=button.dataset.view;camera.position.set(view==='side'?6.6:view==='back'?0:0,1.6,view==='back'?-6.6:view==='side'?0:6.6);controls.target.set(0,1.45,0);controls.update();root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button&&view!=='reset')))}));
+  q('#fw-calculate').addEventListener('click',()=>{refresh();q('#fw-result').hidden=false;q('#fw-next').hidden=false;q('#fw-result').scrollIntoView({behavior:'smooth',block:'nearest'})});
+  root.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{const view=button.dataset.view;if(!controls){angle2D=view==='reset'?'front':view;refresh();root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===angle2D)));return;}camera.position.set(view==='side'?6.6:view==='back'?0:0,1.6,view==='back'?-6.6:view==='side'?0:6.6);controls.target.set(0,1.45,0);controls.update();root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button&&view!=='reset')))}));
   init();
 })();
 </script>

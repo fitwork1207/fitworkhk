@@ -37,7 +37,7 @@
    const row=tag('article','event'), tm=tag('div','event-time',r.start+'–'+r.end), info=tag('div','');
    info.append(tag('div','meta',[r.studio,r.floor,r.category].filter(Boolean).join(' · ')),tag('h3','',r.name));
    const link=tag('a','btn out','查詢 ↗');
-   const qs=new URLSearchParams({studio:r.studio,topic:'最新課程時間及名額'});
+   const qs=new URLSearchParams({studio:r.studio,topic:'最新課程時間及名額',class:r.name+' · '+r.date+' '+r.start+'–'+r.end});
    link.href='/contact?'+qs.toString();link.setAttribute('aria-label','查詢 '+r.name);
    row.append(tm,info,link);return row;
   }));

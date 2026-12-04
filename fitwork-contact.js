@@ -5,6 +5,8 @@
   const select=form.elements.namedItem(key), value=params.get(key);
   if ([...select.options].some(o=>o.value===value)) select.value=value;
  }
+ const context=params.get('class');
+ if(context)form.elements.namedItem('note').value='想查詢：'+context.slice(0,150);
  form.addEventListener('submit', ev => {
   ev.preventDefault();
   const f=new FormData(form);
