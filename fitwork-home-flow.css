@@ -14,71 +14,17 @@
   font-family:var(--flow-display);background:var(--flow-cream);color:var(--flow-forest);
 }
 .fit40.fc-home main{overflow-x:clip;container-type:inline-size}
-.fit40.fc-home main>.page{width:min(1320px,calc(100% - 2 * var(--flow-gutter)))}
-.fit40.fc-home .hero{
-  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);
-  align-items:stretch;aspect-ratio:auto;min-height:clamp(440px,44vw,619px);margin-top:clamp(10px,2.25vw,32px);
-  border:1px solid #ded1bb;border-radius:clamp(15px,2.25vw,34px);background:#f3ead9;
-  box-shadow:0 12px 40px #20322310;
-}
-.fit40.fc-home .hero::before{
-  content:"";position:absolute;z-index:-1;inset:-22%;pointer-events:none;
-  background:
-    radial-gradient(ellipse 37% 41% at 30% 34%,#ffde5966,transparent 83%),
-    radial-gradient(ellipse 35% 43% at 52% 65%,#6e8a6c50,transparent 83%),
-    radial-gradient(ellipse 28% 35% at 18% 68%,#fffaf0,transparent 84%);
-}
-@keyframes fw-water{
-  0%,100%{transform:translate3d(-2%,1%,0) scale(1);opacity:.66}
-  50%{transform:translate3d(5%,-5%,0) scale(1.13);opacity:.95}
-}
-@media(prefers-reduced-motion:no-preference){
-  .fit40.fc-home .hero[data-flow-active]::before{animation:fw-water 14s ease-in-out infinite}
-}
-.fit40.fc-home .hero-copy{
-  max-width:none;min-width:0;padding:clamp(27px,4.45vw,65px) clamp(22px,4.3vw,62px);
-  align-self:center;
-}
-.fit40.fc-home .hero h1{
-  font-family:var(--flow-display);font-weight:800;font-size:clamp(46px,6vw,93px);
-  letter-spacing:-.08em;line-height:.99;color:var(--flow-forest);text-shadow:none;
-}
-.fit40.fc-home .hero h1 span+span{color:var(--flow-green)}
-.fit40.fc-home .hero .kicker{
-  max-width:none;color:#36513f;font-size:clamp(9px,.85vw,12px);letter-spacing:.16em;margin-bottom:clamp(10px,1.8vw,24px);
-}
-.fit40.fc-home .hero .kicker i{background:var(--flow-gold);outline:1px solid #745d22}
-.fit40.fc-home .hero p:not(.kicker){color:#304436;line-height:1.66;max-width:35ch}
-.fit40.fc-home .hero p.intro{font-size:clamp(17px,2.02vw,29px);font-weight:750;margin-top:clamp(16px,2vw,30px)}
-.fit40.fc-home .hero-photo{
-  position:relative;inset:auto;min-width:0;min-height:100%;height:auto;overflow:hidden;background:var(--flow-forest);border-radius:0;
-}
-.fit40.fc-home .hero-photo img{
-  inset:-15px 0;min-height:0;height:calc(100% + 30px);object-position:55% 49%;filter:none;
-  transform:translate3d(0,var(--fw-photo-y,0px),0);
-}
-.fit40.fc-home .hero-photo::after{
-  inset:0;background:linear-gradient(0deg,#0c211a62,transparent 34%),linear-gradient(90deg,#183c271a,transparent 35%);
-}
-.fit40.fc-home .hero-label,.fit40.fc-home .about figcaption{
-  background:#152d24ed;color:var(--flow-paper);border:1px solid #e5f0df40;
-}
-.fit40.fc-home .hero-label{right:16px;bottom:16px;border-radius:999px;padding:6px 11px}
-.fit40.fc-home .hero :is(.locations,.actions){gap:8px}
-.fit40.fc-home .hero .locations{margin-top:clamp(16px,2vw,25px)}
-.fit40.fc-home .hero .actions{margin-top:9px}
-.fit40.fc-home main .pill{
+.fit40.fc-home main>.page:not(.hero){width:min(1320px,calc(100% - 2 * var(--flow-gutter)))}
+.fit40.fc-home .hero{font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif;color:var(--fw-ink)}
+.fit40.fc-home .about figcaption{background:#152d24ed;color:var(--flow-paper);border:1px solid #e5f0df40}
+.fit40.fc-home main>:not(.hero) .pill{
   min-height:44px;transition:transform .28s var(--flow-ease),background-color .23s ease,color .23s ease;
 }
-.fit40.fc-home .hero .editorial-schedule,.fit40.fc-home .hero .locations .outline{
-  color:var(--flow-forest);border-color:#667d62;background:#fffbf169;
-}
-.fit40.fc-home main :is(.pill.green,.about .pill.clay){
+.fit40.fc-home main>:not(.hero) :is(.pill.green,.about .pill.clay){
   background:var(--flow-gold);color:#272410;border-color:#a17d17;font-weight:790;
 }
-.fit40.fc-home .hero .editorial-schedule:hover,.fit40.fc-home .hero .locations .outline:hover{background:#e1ead9}
-.fit40.fc-home main :is(.pill.green,.about .pill.clay):hover{background:#f4c843}
-.fit40.fc-home main :is(.pill,.quiet){touch-action:manipulation}
+.fit40.fc-home main>:not(.hero) :is(.pill.green,.about .pill.clay):hover{background:#f4c843}
+.fit40.fc-home main>:not(.hero) :is(.pill,.quiet){touch-action:manipulation}
 .fit40.fc-home .fc-facts{
   position:relative;overflow:hidden;grid-template-columns:repeat(3,minmax(0,1fr));
   grid-template-rows:auto;gap:10px;padding:clamp(14px,2vw,25px) 0 clamp(46px,5vw,60px);
@@ -182,21 +128,8 @@
 @media(max-width:1050px) and (min-width:741px){
   .fit40.fc-home main>.editorial-row{grid-template-columns:minmax(0,1fr)}
   .fit40.fc-home .editorial-row .block-head{display:flex;align-items:end}
-  .fit40.fc-home .hero h1{font-size:clamp(43px,6.15vw,65px)}
-  .fit40.fc-home .hero-copy{padding-inline:clamp(20px,3.5vw,45px)}
 }
 @media(max-width:740px){
-  .fit40.fc-home .hero{grid-template-columns:minmax(0,1fr);min-height:0}
-  .fit40.fc-home .hero-copy{padding:clamp(22px,6vw,35px) clamp(15px,4.6vw,25px) 20px}
-  .fit40.fc-home .hero h1{font-size:clamp(40px,12.25vw,71px);letter-spacing:-.075em}
-  .fit40.fc-home .hero .kicker{letter-spacing:.13em}
-  .fit40.fc-home .hero p:not(.kicker){font-size:14px}
-  .fit40.fc-home .hero p.intro{font-size:19px;max-width:100%}
-  .fit40.fc-home .hero .pill{flex:1;text-align:center;white-space:normal;min-width:0;padding-inline:7px;font-size:13px}
-  .fit40.fc-home .hero-photo{aspect-ratio:1.54;min-height:0}
-  .fit40.fc-home .hero-photo img{object-position:54% 51%}
-  .fit40.fc-home .hero-label{display:block;font-size:8px;bottom:11px;right:10px}
-  .fit40.fc-home .hero-label span{font-size:9px}
   .fit40.fc-home .fc-facts{font-size:10px;gap:5px}
   .fit40.fc-home main>.editorial-row{display:block}
   .fit40.fc-home .editorial-row .block-head{display:flex;flex-wrap:wrap;gap:7px 14px;margin:0 0 14px}
@@ -222,8 +155,7 @@
   .fit40.fc-home #about figure img{height:auto;aspect-ratio:1.8;min-height:0}
 }
 @media(prefers-reduced-motion:reduce){
-  .fit40.fc-home .hero::before{animation:none!important}
   .fit40.fc-home .fc-facts::after,
-  .fit40.fc-home :is(.hero-photo img,.pill,.class-card,.journal-card,.fc-studio-grid a){transform:none!important}
+  .fit40.fc-home main>:not(.hero) :is(.pill,.class-card,.journal-card,.fc-studio-grid a){transform:none!important}
   .fit40.fc-home :is(.class-card,.journal-card) img{transform:none!important}
 }

@@ -22,43 +22,29 @@
     }
   }, {passive:true});
   update();
-  const hero = document.querySelector('.hero');
-  const photo = hero?.querySelector('.hero-photo');
   const band = document.querySelector('.fc-facts');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!hero || !photo || !band || !('IntersectionObserver' in window)) return;
+  if (!band || !('IntersectionObserver' in window)) return;
 
   let travelFrame = 0;
-  let heroInView = false;
   let bandInView = false;
-  const syncHero = () => {
-    hero.toggleAttribute('data-flow-active', heroInView && !reduce.matches && !document.hidden);
-  };
   const move = () => {
     travelFrame = 0;
     if (reduce.matches || document.hidden) return;
-    // Read geometry once, then write transform tokens. Do no work off-screen.
-    const y = Math.min(13, Math.max(0, -hero.getBoundingClientRect().top * .055));
     const distance = window.innerHeight - band.getBoundingClientRect().top;
-    if (heroInView) photo.style.setProperty('--fw-photo-y', y.toFixed(2) + 'px');
     if (bandInView) band.style.setProperty('--fw-band-x', (-Math.max(0, distance) * .23 % 264).toFixed(2) + 'px');
   };
   const queueMotion = () => {
-    if (!travelFrame && !reduce.matches && (heroInView || bandInView)) travelFrame = requestAnimationFrame(move);
+    if (!travelFrame && !reduce.matches && bandInView) travelFrame = requestAnimationFrame(move);
   };
   const visibility = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.target === hero) heroInView = entry.isIntersecting;
-      else bandInView = entry.isIntersecting;
-    }
-    syncHero();
+    bandInView = entries.some(entry => entry.isIntersecting);
     queueMotion();
   });
-  visibility.observe(hero);
   visibility.observe(band);
   addEventListener('scroll', queueMotion, {passive:true});
   addEventListener('resize', queueMotion, {passive:true});
-  document.addEventListener('visibilitychange', () => { syncHero(); queueMotion(); });
+  document.addEventListener('visibilitychange', queueMotion);
 
   if (!Element.prototype.animate) return;
   const running = new Map();
@@ -97,11 +83,9 @@
     for (const [element, animation] of running) if (element.contains(target)) animation.cancel();
   });
   const onPreference = () => {
-    syncHero();
     if (reduce.matches) {
       if (travelFrame) cancelAnimationFrame(travelFrame);
       travelFrame = 0;
-      photo.style.removeProperty('--fw-photo-y');
       band.style.removeProperty('--fw-band-x');
       for (const animation of running.values()) animation.cancel();
       running.clear();
