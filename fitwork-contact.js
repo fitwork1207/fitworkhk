@@ -12,7 +12,7 @@
   const f=new FormData(form);
   const note=String(f.get('note')||'').trim().slice(0,240);
   const message='你好，我想查詢 FitWork HK '+f.get('topic')+'。\n地點：'+f.get('studio')+(note?'\n補充：'+note:'');
-  const url=new URL('https://wa.me/85252262757');url.searchParams.set('text',message);
+  const url=new URL('https://wa.me/85252262757');url.searchParams.set('text',message+'\n來源：FitWork HK 網站｜查詢表格');
   location.assign(url.href);
  });
 })();
