@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitWork 3D 身形模擬器｜BMI 與體型示意</title>
+  <meta name="description" content="輸入身高及體重，查看 BMI 和可旋轉的 3D 人體示意。體型只供參考，不能代替個人身體量度或醫療意見。">
+  <style>
+    #fitwork-visualizer, #fitwork-visualizer * { box-sizing: border-box; }
+    #fitwork-visualizer { --ink:#17302e; --muted:#68817d; --teal:#138f7b; --line:#d9e9e4; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:#f4f8f5; padding:28px 16px 36px; line-height:1.5; }
+    #fitwork-visualizer .fw-wrap { max-width:1050px; margin:auto; }
+    #fitwork-visualizer .fw-top { text-align:center; max-width:720px; margin:0 auto 24px; }
+    #fitwork-visualizer .fw-eyebrow { display:inline-block; color:var(--teal); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+    #fitwork-visualizer h1 { font-size:clamp(26px,4vw,42px); line-height:1.12; letter-spacing:-.04em; margin:0 0 10px; color:var(--ink); }
+    #fitwork-visualizer .fw-top p { color:var(--muted); margin:0; font-size:15px; }
+    #fitwork-visualizer .fw-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr); gap:20px; align-items:stretch; }
+    #fitwork-visualizer .fw-stage { position:relative; min-height:570px; overflow:hidden; border-radius:28px; background:radial-gradient(circle at 50% 39%,#e9f7f0 0,#d8eee6 42%,#bddbd2 100%); box-shadow:0 18px 50px #28594f20; }
+    #fitwork-visualizer .fw-stage::after { content:""; pointer-events:none; position:absolute; inset:0; border:1px solid #ffffff8c; border-radius:28px; }
+    #fitwork-visualizer .fw-stage canvas { display:block; width:100%; height:100%; touch-action:none; }
+    #fitwork-visualizer .fw-stage-note { position:absolute; top:18px; left:18px; padding:9px 12px; border-radius:12px; background:#ffffffd8; color:#24594e; font-size:12px; font-weight:700; z-index:2; }
+    #fitwork-visualizer .fw-stage-error { display:none; position:absolute; inset:0; place-items:center; text-align:center; padding:25px; color:#38574f; background:#e9f4ef; z-index:3; }
+    #fitwork-visualizer .fw-views { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:2; display:flex; gap:5px; padding:5px; border-radius:14px; background:#ffffffeb; box-shadow:0 6px 20px #28594f26; white-space:nowrap; }
+    #fitwork-visualizer button { font:inherit; cursor:pointer; }
+    #fitwork-visualizer .fw-view { border:0; background:transparent; color:#52746c; border-radius:10px; padding:8px 12px; font-size:13px; font-weight:700; }
+    #fitwork-visualizer .fw-view[aria-pressed="true"] { background:#e1f3eb; color:#087462; }
+    #fitwork-visualizer .fw-panel { background:#fff; border:1px solid var(--line); border-radius:28px; padding:26px; box-shadow:0 16px 48px #1b63500b; }
+    #fitwork-visualizer .fw-panel h2 { margin:0 0 5px; font-size:21px; letter-spacing:-.02em; }
+    #fitwork-visualizer .fw-sub { margin:0 0 22px; color:var(--muted); font-size:13px; }
+    #fitwork-visualizer .fw-label { display:block; font-size:13px; font-weight:800; margin-bottom:8px; }
+    #fitwork-visualizer .fw-choice { display:flex; gap:8px; margin-bottom:22px; }
+    #fitwork-visualizer .fw-choice button { flex:1; border:1px solid var(--line); border-radius:12px; background:#f8fbfa; padding:10px; color:#5e7771; font-weight:700; }
+    #fitwork-visualizer .fw-choice button[aria-pressed="true"] { background:#e0f4ec; border-color:#49b69d; color:#087462; }
+    #fitwork-visualizer .fw-field { margin-bottom:20px; }
+    #fitwork-visualizer .fw-field-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+    #fitwork-visualizer .fw-number { display:flex; align-items:center; gap:5px; color:var(--ink); }
+    #fitwork-visualizer .fw-number input { width:66px; border:0; border-bottom:1px solid #c9dfd6; border-radius:0; text-align:right; color:var(--ink); font-size:22px; font-weight:800; background:transparent; outline-offset:3px; }
+    #fitwork-visualizer .fw-number span { color:var(--muted); font-size:12px; }
+    #fitwork-visualizer input[type="range"] { width:100%; accent-color:var(--teal); margin:8px 0 0; }
+    #fitwork-visualizer .fw-range { display:flex; justify-content:space-between; color:#91a8a0; font-size:11px; }
+    #fitwork-visualizer .fw-result { border-radius:20px; background:linear-gradient(135deg,#0b5e51,#178d78); padding:21px; color:white; margin-top:22px; }
+    #fitwork-visualizer .fw-result-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    #fitwork-visualizer .fw-result-label { font-size:13px; opacity:.8; font-weight:700; }
+    #fitwork-visualizer .fw-bmi { display:block; font-size:44px; font-weight:800; line-height:1.08; letter-spacing:-.05em; }
+    #fitwork-visualizer .fw-category { padding:7px 10px; border-radius:99px; background:#ffffff30; font-size:12px; font-weight:800; }
+    #fitwork-visualizer .fw-track { height:7px; margin:17px 0 10px; border-radius:99px; background:linear-gradient(90deg,#8dc7ed 0 30%,#a8dbae 30% 53%,#f6d57f 53% 72%,#f49e86 72% 100%); position:relative; }
+    #fitwork-visualizer .fw-pin { position:absolute; top:-4px; left:50%; width:14px; height:14px; border:3px solid white; background:#155e51; border-radius:50%; transform:translateX(-50%); box-shadow:0 1px 5px #0004; }
+    #fitwork-visualizer .fw-result-foot { display:flex; justify-content:space-between; opacity:.78; font-size:11px; }
+    #fitwork-visualizer .fw-disclaimer { margin:18px 0 0; color:#758e85; font-size:12px; }
+    #fitwork-visualizer .fw-loading { position:absolute; inset:0; display:grid; place-items:center; z-index:1; color:#315e53; font-weight:700; background:#e1f1e9; }
+    #fitwork-visualizer { --ink:#11263e; --muted:#60738b; --teal:#2864b4; --line:#d8e3f0; background:#f3f6fb; }
+    #fitwork-visualizer [hidden] { display:none!important; }
+    #fitwork-visualizer .fw-stage { height:570px; min-height:0; align-self:start; background:radial-gradient(circle at 50% 35%,#e6effb 0,#cadcf2 47%,#a7c0df 100%); box-shadow:0 18px 50px #17385d20; }
+    #fitwork-visualizer .fw-stage canvas { position:absolute; inset:0; width:100%; height:100%; }
+    #fitwork-visualizer .fw-stage-note { color:#244b79; }
+    #fitwork-visualizer .fw-stage-error { color:#385274; background:#e9f0fa; }
+    #fitwork-visualizer .fw-views { box-shadow:0 6px 20px #183c6b26; }
+    #fitwork-visualizer .fw-view { color:#526985; }
+    #fitwork-visualizer .fw-view[aria-pressed="true"] { background:#e3edfb; color:#174d91; }
+    #fitwork-visualizer .fw-panel { box-shadow:0 16px 48px #1740710b; }
+    #fitwork-visualizer .fw-choice button { background:#f8faff; color:#596c87; }
+    #fitwork-visualizer .fw-choice button[aria-pressed="true"] { background:#e4efff; border-color:#6e9bd2; color:#174d91; }
+    #fitwork-visualizer .fw-number input { border-bottom-color:#bfd1e8; }
+    #fitwork-visualizer .fw-range { color:#879bb2; }
+    #fitwork-visualizer .fw-result { background:linear-gradient(135deg,#142f52,#225c9d); }
+    #fitwork-visualizer .fw-pin { background:#214f88; }
+    #fitwork-visualizer .fw-disclaimer { color:#71849b; }
+    #fitwork-visualizer .fw-loading { color:#2a4b72; background:#e7effa; }
+    #fitwork-visualizer .fw-calculate { width:100%; border:0; border-radius:14px; padding:13px 18px; color:white; background:#1d4e85; font-weight:800; box-shadow:0 8px 18px #1d4e8533; }
+    #fitwork-visualizer .fw-calculate:hover, #fitwork-visualizer .fw-calculate:focus-visible { background:#133b6b; }
+    #fitwork-visualizer .fw-next { margin-top:20px; padding:26px; border-radius:26px; background:#e8f0fb; border:1px solid #d6e3f3; }
+    #fitwork-visualizer .fw-next h2 { margin:0 0 4px; font-size:23px; }
+    #fitwork-visualizer .fw-next-intro { margin:0 0 17px; color:#60738b; font-size:14px; }
+    #fitwork-visualizer .fw-next-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    #fitwork-visualizer .fw-next-card { display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-height:160px; padding:19px; border:1px solid #cfdfef; border-radius:18px; background:white; color:#173a64; text-decoration:none; box-shadow:0 6px 16px #1639620d; }
+    #fitwork-visualizer .fw-next-card:hover, #fitwork-visualizer .fw-next-card:focus-visible { border-color:#6595cc; box-shadow:0 9px 22px #1639621c; transform:translateY(-2px); }
+    #fitwork-visualizer .fw-next-card strong { font-size:17px; }
+    #fitwork-visualizer .fw-next-card span { color:#627991; font-size:13px; }
+    #fitwork-visualizer .fw-next-card em { margin-top:auto; color:#1b5fa6; font-size:13px; font-style:normal; font-weight:800; }
+    @media(max-width:760px) { #fitwork-visualizer {padding:20px 12px;} #fitwork-visualizer .fw-grid {grid-template-columns:1fr;} #fitwork-visualizer .fw-stage {height:480px;} #fitwork-visualizer .fw-panel {padding:22px;} }
+    @media(max-width:420px) { #fitwork-visualizer .fw-stage {height:430px;} #fitwork-visualizer .fw-view {padding:8px 9px;} }
+    @media(max-width:620px) { #fitwork-visualizer .fw-next-grid { grid-template-columns:1fr; } #fitwork-visualizer .fw-next { padding:20px; } }
+  </style>
+</head>
+<body style="margin:0"><nav aria-label="FitWork 網站導覽" style="padding:.5rem 1rem;background:#fff7d9;color:#302512;font:600 14px system-ui"><a href="/" style="color:inherit">← FitWork HK 首頁</a> · <a href="/21" style="color:inherit">飲食管理</a></nav>
+<main id="fitwork-visualizer">
+  <div class="fw-wrap">
+    <header class="fw-top">
+      <span class="fw-eyebrow">FitWork · Body Visualizer</span>
+      <h1>3D 身形模擬器</h1>
+      <p>輸入身高同體重，即時查看 BMI 同可旋轉嘅人體示意。</p>
+    </header>
+    <div class="fw-grid">
+      <section class="fw-stage" aria-label="可旋轉的 3D 人體示意圖">
+        <div class="fw-loading" id="fw-loading">正在載入 3D 示意圖…</div>
+        <div class="fw-stage-note">拖動模型以 360° 觀看</div>
+        <div class="fw-stage-error" id="fw-error" role="status">暫時未能顯示 3D 模型。BMI 計算仍可使用。</div>
+        <div class="fw-views" role="group" aria-label="觀看角度">
+          <button class="fw-view" data-view="front" aria-pressed="true">正面</button>
+          <button class="fw-view" data-view="side" aria-pressed="false">側面</button>
+          <button class="fw-view" data-view="back" aria-pressed="false">背面</button>
+          <button class="fw-view" data-view="reset" aria-pressed="false">重置</button>
+        </div>
+      </section>
+      <section class="fw-panel" aria-label="身形設定及 BMI 結果">
+        <h2>設定你的身形</h2><p class="fw-sub">調整數值，示意模型即時變化。</p>
+        <span class="fw-label">人體示意</span>
+        <div class="fw-choice" role="group" aria-label="人體示意類型">
+          <button data-gender="female" aria-pressed="true">女性</button>
+          <button data-gender="male" aria-pressed="false">男性</button>
+        </div>
+        <div class="fw-field">
+          <div class="fw-field-head"><label class="fw-label" for="fw-height">身高</label><div class="fw-number"><input id="fw-height" type="number" min="120" max="210" value="165" inputmode="decimal"><span>cm</span></div></div>
+          <input id="fw-height-range" type="range" min="120" max="210" value="165" aria-label="身高滑桿"><div class="fw-range"><span>120 cm</span><span>210 cm</span></div>
+        </div>
+        <div class="fw-field">
+          <div class="fw-field-head"><label class="fw-label" for="fw-weight">體重</label><div class="fw-number"><input id="fw-weight" type="number" min="35" max="180" value="60" inputmode="decimal"><span>kg</span></div></div>
+          <input id="fw-weight-range" type="range" min="35" max="180" value="60" aria-label="體重滑桿"><div class="fw-range"><span>35 kg</span><span>180 kg</span></div>
+        </div>
+        <button class="fw-calculate" id="fw-calculate" type="button">查看我的 BMI 與身形結果</button>
+        <div class="fw-result" id="fw-result" aria-live="polite" hidden>
+          <div class="fw-result-top"><div><span class="fw-result-label">你的 BMI</span><strong class="fw-bmi" id="fw-bmi">22.0</strong></div><span class="fw-category" id="fw-category">一般範圍</span></div>
+          <div class="fw-track"><span class="fw-pin" id="fw-pin"></span></div>
+          <div class="fw-result-foot"><span>偏低</span><span>一般</span><span>偏高</span><span>較高</span></div>
+        </div>
+        <p class="fw-disclaimer">3D 身形係視覺示意，無法單靠身高及體重準確預測個人外貌或胸腰臀圍。BMI 只係參考指標。</p>
+      </section>
+    </div>
+    <section class="fw-next" id="fw-next" aria-label="查看結果後的下一步" hidden>
+      <h2>睇完結果，下一步點開始？</h2>
+      <p class="fw-next-intro">按你想要嘅方式開始，唔需要單靠 BMI 決定訓練方向。</p>
+      <div class="fw-next-grid">
+        <a class="fw-next-card" href="/class-schedule?utm_source=3d_visualizer&amp;utm_medium=onsite&amp;utm_campaign=bmi_next_step" target="_blank" rel="noopener noreferrer">
+          <strong>揀適合自己嘅運動班</strong><span>睇中環、觀塘小組班時間表，揀一堂想試嘅課。</span><em>查看運動班時間表 →</em>
+        </a>
+        <a class="fw-next-card" href="https://wa.me/85252262757?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%89%9B%E4%BD%BF%E7%94%A8%20FitWork%203D%20%E8%BA%AB%E5%BD%A2%E6%A8%A1%E6%93%AC%E5%99%A8%EF%BC%8C%E6%83%B3%E6%9F%A5%E8%A9%A2%E4%B8%80%E5%B0%8D%E4%B8%80%E8%A8%88%E5%8A%83%E3%80%82" target="_blank" rel="noopener noreferrer">
+          <strong>查詢一對一計劃</strong><span>同教練講你嘅目標，了解可行嘅個人安排。</span><em>WhatsApp 查詢 →</em>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/fitwork-three-r128.js"></script>
+<script src="/fitwork-orbit-r128.js"></script>
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('fitwork-visualizer');
+  const q=s=>root.querySelector(s);
+  const stage=q('.fw-stage'), loading=q('#fw-loading'), error=q('#fw-error');
+  const heightInput=q('#fw-height'), weightInput=q('#fw-weight');
+  let gender='female', scene,camera,renderer,controls,figure,frame=0;
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const material=(color,roughness)=>window.THREE?new THREE.MeshStandardMaterial({color,roughness}):null;
+  const skin=material(0xc99b7f,.86);
+  const hair=material(0x2e3536,.93);
+  const top=material(0x183d6a,.83);
+  const trim=material(0x76a9e3,.78);
+  const shorts=material(0x182d48,.92);
+  const shoes=material(0xf4f3e9,.78);
+  const shoeSole=material(0xb6d0c5,.9);
+  const eyeMat=material(0x263b38,.6);
+  function updateBmi(){const h=clamp(Number(heightInput.value)||165,120,210),w=clamp(Number(weightInput.value)||60,35,180),bmi=w/((h/100)**2);q('#fw-bmi').textContent=bmi.toFixed(1);q('#fw-category').textContent=bmi<18.5?'偏低':bmi<24?'一般範圍':bmi<28?'偏高':'較高';q('#fw-pin').style.left=clamp((bmi-12)/28*100,2,98)+'%';return bmi}
+  function ellipsoid(parent,mat,x,y,z,sx,sy,sz){const m=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+  function cylinder(parent,mat,a,b,r1,r2){const d=new THREE.Vector3().subVectors(b,a), m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),20,1),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+  function loft(parent,mat,profile,segments=32){const v=[],idx=[];for(let i=0;i<profile.length;i++){const [y,rx,rz,z=0]=profile[i];for(let j=0;j<=segments;j++){const t=j/segments*Math.PI*2;v.push(Math.sin(t)*rx,y,Math.cos(t)*rz+z)}}for(let i=0;i<profile.length-1;i++)for(let j=0;j<segments;j++){let a=i*(segments+1)+j,b=a+segments+1;idx.push(a,a+1,b,b,a+1,b+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+  function buildFigure(){if(figure){scene.remove(figure);figure.traverse(o=>{if(o.geometry)o.geometry.dispose()})} figure=new THREE.Group();scene.add(figure);
+    const h=clamp(Number(heightInput.value)||165,120,210),bmi=updateBmi();
+    const mass=clamp((bmi-21)/16,-.38,.92),female=gender==='female';
+    const shoulder=(female?.315:.365)+mass*.016,waist=(female?.215:.25)+mass*.105,hip=(female?.315:.30)+mass*.085;
+    const chest=(female?.29:.34)+mass*.055,depth=(female?.175:.18)+mass*.06;
+    figure.scale.set(1,h/165,1);
+    // Each section is a smooth continuous surface, with modest proportion changes.
+    loft(figure,shorts,[[1.27,.22,.17],[1.33,hip*.95,.22],[1.47,hip,.23],[1.56,hip*.94,.21],[1.60,waist*1.05,.19]]);
+    loft(figure,top,[[1.56,waist*1.05,.19],[1.66,waist,.18+mass*.04],[1.82,chest*.88,depth],[2.01,chest,depth+.015],[2.16,shoulder*.96,.165],[2.22,.18,.115]]);
+    // Subtle garment seams make the silhouette read as a fitted sports outfit.
+    ellipsoid(figure,trim,0,1.58,.183,waist*1.07,.014,.012);
+    ellipsoid(figure,skin,0,2.25,.015,.105,.14,.10);
+    ellipsoid(figure,skin,0,2.53,.025,.185,.235,.165);
+    ellipsoid(figure,skin,0,2.43,.168,.08,.1,.045);
+    ellipsoid(figure,skin,0,2.535,.19,.048,.065,.033);
+    // Eyes and brows are deliberately restrained, avoiding a toy-like face.
+    for(const s of [-1,1]){ellipsoid(figure,eyeMat,s*.075,2.57,.175,.014,.010,.008);ellipsoid(figure,hair,s*.075,2.607,.17,.034,.007,.009)}
+    ellipsoid(figure,hair,0,2.68,-.04,.185,.105,.16);
+    if(female){ellipsoid(figure,hair,0,2.52,-.14,.17,.22,.07);ellipsoid(figure,hair,0,2.36,-.15,.13,.12,.08)}else{ellipsoid(figure,hair,0,2.68,.04,.17,.055,.12)}
+    for(const s of [-1,1]){
+      const ax=s*(shoulder*.96),upper=s*(shoulder+.105),hand=s*(shoulder+.19);
+      ellipsoid(figure,top,ax,2.105,0,.105,.11,.12);
+      cylinder(figure,top,new THREE.Vector3(ax,2.08,0),new THREE.Vector3(upper,1.78,.005),.091,.077);
+      ellipsoid(figure,skin,upper,1.78,.005,.078,.078,.078);
+      cylinder(figure,skin,new THREE.Vector3(upper,1.78,.005),new THREE.Vector3(hand,1.42,.045),.074,.051);
+      ellipsoid(figure,skin,hand,1.39,.048,.058,.105,.042);
+      const legX=s*(hip*.53),kneeX=s*(hip*.54),ankleX=s*(hip*.56);
+      ellipsoid(figure,shorts,legX,1.31,0,hip*.45,.12,.20);
+      cylinder(figure,skin,new THREE.Vector3(legX,1.30,0),new THREE.Vector3(kneeX,0.78,.035),.145+mass*.021,.091+mass*.008);
+      ellipsoid(figure,skin,kneeX,.78,.035,.093,.095,.096);
+      cylinder(figure,skin,new THREE.Vector3(kneeX,.77,.035),new THREE.Vector3(ankleX,.20,.01),.092,.055);
+      ellipsoid(figure,shoes,ankleX,.135,.12,.095,.105,.20);
+      ellipsoid(figure,shoeSole,ankleX,.068,.13,.105,.035,.215);
+    }
+  }
+  function sync(field,source){const number=q('#fw-'+field),range=q('#fw-'+field+'-range');let value=Number(source.value);if(!Number.isFinite(value))return;value=clamp(value,Number(range.min),Number(range.max));number.value=value;range.value=value;if(scene)buildFigure();else updateBmi()}
+  function init(){if(!window.THREE||!THREE.OrbitControls){loading.style.display='none';error.style.display='grid';return}try{
+    scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.6,6.6);
+    renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.insertBefore(renderer.domElement,stage.firstChild);
+    scene.add(new THREE.HemisphereLight(0xffffff,0x7697bd,2.2));
+    const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(-3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-3;key.shadow.camera.right=3;key.shadow.camera.top=5;key.shadow.camera.bottom=-3;scene.add(key);
+    const rim=new THREE.DirectionalLight(0xd2e7ff,1.3);rim.position.set(3,4,-4);scene.add(rim);
+    const floor=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshStandardMaterial({color:0xd6e3f3,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=.035;floor.receiveShadow=true;scene.add(floor);
+    controls=new THREE.OrbitControls(camera,renderer.domElement);controls.target.set(0,1.45,0);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=4.1;controls.maxDistance=9;controls.minPolarAngle=.7;controls.maxPolarAngle=2.05;controls.update();
+    const resize=()=>{const rect=stage.getBoundingClientRect();const width=Math.max(1,rect.width),height=Math.max(1,rect.height);camera.aspect=width/height;camera.updateProjectionMatrix();renderer.setSize(width,height,false)};resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
+    buildFigure();loading.style.display='none';const animate=()=>{frame=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)};animate();
+  }catch(e){console.error('FitWork 3D',e);loading.style.display='none';error.style.display='grid'}}
+  root.querySelectorAll('[data-gender]').forEach(button=>button.addEventListener('click',()=>{gender=button.dataset.gender;root.querySelectorAll('[data-gender]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));if(scene)buildFigure()}));
+  ['height','weight'].forEach(field=>{q('#fw-'+field).addEventListener('change',e=>sync(field,e.target));q('#fw-'+field+'-range').addEventListener('input',e=>sync(field,e.target))});
+  q('#fw-calculate').addEventListener('click',()=>{if(scene)buildFigure();else updateBmi();q('#fw-result').hidden=false;q('#fw-next').hidden=false;q('#fw-result').scrollIntoView({behavior:'smooth',block:'nearest'})});
+  root.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{if(!controls)return;const view=button.dataset.view;camera.position.set(view==='side'?6.6:view==='back'?0:0,1.6,view==='back'?-6.6:view==='side'?0:6.6);controls.target.set(0,1.45,0);controls.update();root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button&&view!=='reset')))}));
+  init();
+})();
+</script>
+</body>
+</html>

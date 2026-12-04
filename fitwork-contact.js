@@ -1,0 +1,16 @@
+(() => {
+ const form = document.getElementById('fit-contact-form'); if (!form) return;
+ const params = new URLSearchParams(location.search);
+ for (const key of ['studio','topic']) {
+  const select=form.elements.namedItem(key), value=params.get(key);
+  if ([...select.options].some(o=>o.value===value)) select.value=value;
+ }
+ form.addEventListener('submit', ev => {
+  ev.preventDefault();
+  const f=new FormData(form);
+  const note=String(f.get('note')||'').trim().slice(0,240);
+  const message='你好，我想查詢 FitWork HK '+f.get('topic')+'。\n地點：'+f.get('studio')+(note?'\n補充：'+note:'');
+  const url=new URL('https://wa.me/85252262757');url.searchParams.set('text',message);
+  location.assign(url.href);
+ });
+})();
