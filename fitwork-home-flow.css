@@ -433,7 +433,7 @@
   .fit40.fc-home #classes .block-head,.fit40.fc-home .journal-row .block-head{display:block}
   .fit40.fc-home #classes h2,.fit40.fc-home .journal-row h2{max-width:none}
   .fit40.fc-home #classes .quiet,.fit40.fc-home .journal-row .quiet{margin-top:8px}
-  .fit40.fc-home #classes .class-grid{grid-auto-columns:clamp(160px,48%,230px)}
+  .fit40.fc-home #classes .class-grid{grid-auto-columns:clamp(180px,58%,260px)}
   .fit40.fc-home #classes .class-card{min-height:240px}
   .fit40.fc-home #classes .class-card span{padding:13px}
   .fit40.fc-home #classes .class-card strong{font-size:17px}
