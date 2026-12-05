@@ -223,3 +223,244 @@
   .fit40.fc-home .hero-photo img{transform:none!important}
   .fit40.fc-home .hero-copy > *{animation:none!important}
 }
+
+/* Editorial rhythm below the approved hero. All selectors stay on the homepage. */
+.fit40.fc-home #classes,.fit40.fc-home .journal-row,.fit40.fc-home #studios{
+  padding-block:clamp(70px,7.5vw,112px);
+}
+.fit40.fc-home #classes .block-head,.fit40.fc-home .journal-row .block-head{
+  align-self:start;
+}
+.fit40.fc-home #classes h2,.fit40.fc-home .journal-row h2{
+  max-width:9ch;
+}
+.fit40.fc-home #classes .quiet,.fit40.fc-home .journal-row .quiet{
+  display:inline-flex;align-items:center;min-height:42px;margin-top:18px;
+  border-bottom:1px solid #718675;font-size:14px;
+}
+
+/* Let the real class photos act as thumbnails, with the names on quiet paper. */
+.fit40.fc-home #classes .class-grid{gap:clamp(10px,1.25vw,18px)}
+.fit40.fc-home #classes .class-card{
+  aspect-ratio:auto;min-height:clamp(215px,21vw,285px);
+  background:var(--flow-paper);color:var(--flow-forest);
+  border:1px solid var(--flow-line);border-radius:18px;
+}
+.fit40.fc-home #classes .class-card img{
+  top:0;bottom:auto;height:60%;object-fit:cover;
+  filter:saturate(.82) contrast(.95);
+}
+.fit40.fc-home #classes .class-card::after{
+  top:0;bottom:auto;height:60%;background:linear-gradient(180deg,#10261a0a,#10261a26);
+}
+.fit40.fc-home #classes .class-card span{
+  left:0;right:0;bottom:0;height:40%;padding:clamp(12px,1.4vw,18px);
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--flow-paper);color:var(--flow-forest);
+}
+.fit40.fc-home #classes .class-card small{
+  color:#536d58;font-size:10px;letter-spacing:.12em;font-weight:780;
+}
+.fit40.fc-home #classes .class-card strong{
+  font-size:clamp(16px,1.55vw,21px);letter-spacing:-.03em;line-height:1.25;
+}
+.fit40.fc-home #classes .class-card>b{
+  right:13px;bottom:15px;left:auto;z-index:3;
+  display:grid;place-items:center;width:29px;height:29px;
+  border-radius:50%;background:var(--flow-gold);color:var(--flow-forest);
+}
+
+/* A useful, legible schedule rather than a row of tiny data boxes. */
+.fit40.fc-home #week{grid-template-columns:minmax(185px,23%) minmax(0,1fr)}
+.fit40.fc-home #week .week-wrap{
+  display:flex;flex-direction:column;align-items:flex-start;gap:18px;
+  padding:0;background:transparent;border:0;border-radius:0;
+}
+.fit40.fc-home #week .week-grid{width:100%;gap:clamp(8px,1vw,14px)}
+.fit40.fc-home #week .week-card{
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:clamp(127px,12vw,160px);padding:clamp(13px,1.4vw,19px);
+  border:1px solid #d6d9c8;border-top:4px solid var(--flow-gold);
+  border-radius:14px;background:#fbf8ef;color:var(--flow-forest);
+  box-shadow:0 7px 19px #0b1e151c;
+  transition:transform .35s var(--flow-ease),background-color .2s ease;
+}
+.fit40.fc-home #week .week-card:nth-child(even){border-top-color:#c4d5ba}
+.fit40.fc-home #week .week-card small{color:#435c49;font-size:11px;font-weight:750}
+.fit40.fc-home #week .week-card strong{font-size:clamp(13px,1.25vw,17px);line-height:1.33}
+.fit40.fc-home #week .week-card time{
+  color:var(--flow-forest);font-size:clamp(18px,1.8vw,24px);
+  font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+}
+@media(hover:hover) and (pointer:fine){
+  .fit40.fc-home #week .week-card:hover{transform:translateY(-4px);background:#fffef8}
+}
+
+/* Give each article a magazine cover, headline, and clear reading link. */
+.fit40.fc-home .journal-grid{gap:clamp(13px,1.5vw,21px)}
+.fit40.fc-home .journal-card{
+  display:flex;flex-direction:column;min-height:345px;
+  overflow:hidden;border-radius:19px;background:var(--flow-paper);
+}
+.fit40.fc-home .journal-card img{
+  flex:none;width:100%;height:clamp(145px,15vw,205px);
+  object-fit:cover;filter:saturate(.78) contrast(.96);
+}
+.fit40.fc-home .journal-card div{
+  flex:1;display:flex;flex-direction:column;align-items:flex-start;
+  gap:12px;padding:clamp(17px,1.8vw,24px);background:var(--flow-paper);
+}
+.fit40.fc-home .journal-card small{
+  color:#54705a;font-size:11px;font-weight:800;letter-spacing:.12em;
+}
+.fit40.fc-home .journal-card strong{
+  color:var(--flow-forest);font-size:clamp(16px,1.55vw,21px);
+  line-height:1.4;letter-spacing:-.025em;
+}
+.fit40.fc-home .journal-card span{
+  margin-top:auto;color:var(--flow-green);font-size:13px;font-weight:780;
+}
+
+/* The authentic class shot stays, but no longer stretches across half a screen. */
+.fit40.fc-home #about{
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(25px,5vw,75px);padding-block:clamp(70px,7.5vw,108px);
+  color:var(--flow-forest);
+}
+.fit40.fc-home #about::before{
+  background:linear-gradient(105deg,#e9e7d8 0%,#f6efdf 68%,#f6e8b8 100%);
+}
+.fit40.fc-home #about .about-copy{
+  order:1;padding:0;max-width:640px;
+}
+.fit40.fc-home #about figure{
+  order:2;justify-self:end;align-self:center;width:min(100%,430px);
+  margin:0;padding:10px;border:1px solid #d0c9ae;
+  border-radius:19px;background:#fffaf0;box-shadow:0 18px 44px #1b302223;
+  transform:rotate(1deg);
+}
+.fit40.fc-home #about figure img{
+  display:block;width:100%;height:clamp(205px,23vw,295px);min-height:0;
+  aspect-ratio:auto;border-radius:11px;object-fit:cover;
+}
+.fit40.fc-home #about figcaption{left:19px;right:auto;bottom:19px}
+.fit40.fc-home #about h2{color:var(--flow-forest)}
+.fit40.fc-home #about .kicker{color:#45614d}
+.fit40.fc-home #about .fc-section-no{background:var(--flow-forest);color:var(--flow-gold)}
+.fit40.fc-home #about p:not(.kicker){
+  max-width:52ch;color:#355441;font-size:clamp(16px,1.48vw,19px);line-height:1.7;
+}
+.fit40.fc-home #about .trust{gap:12px;margin-top:26px}
+.fit40.fc-home #about .trust li{
+  border-inline-start:0;border-top:1px solid #a9b5a1;
+  padding:12px 0 0;font-size:14px;
+}
+.fit40.fc-home #about .trust span{color:#42604b;font-size:12px}
+.fit40.fc-home #about .outline{color:var(--flow-forest);border-color:#6d866f}
+.fit40.fc-home #about .outline:hover{background:#dbe5d8}
+
+/* Location cards use typography and a restrained number motif in place of filler imagery. */
+.fit40.fc-home #studios .fc-studio-grid{gap:clamp(13px,1.7vw,24px)}
+.fit40.fc-home #studios .fc-studio-grid a{
+  min-height:clamp(185px,19vw,245px);overflow:hidden;
+  padding:clamp(20px,2.6vw,36px);border-radius:20px;
+  border:1px solid #cbd3c5;background:linear-gradient(135deg,#fffdf6,#eaf0e7);
+  display:flex;flex-direction:column;align-items:flex-start;
+}
+.fit40.fc-home #studios .fc-studio-grid a:nth-child(2){
+  background:linear-gradient(135deg,#fff9e8,#f3e9d1);
+  border-color:#d9ccb0;
+}
+.fit40.fc-home #studios .fc-studio-grid a::after{
+  content:"01";position:absolute;right:clamp(18px,2.8vw,38px);top:2px;
+  color:#2d55401a;font-size:clamp(98px,13vw,176px);font-weight:800;
+  line-height:1;letter-spacing:-.1em;pointer-events:none;
+}
+.fit40.fc-home #studios .fc-studio-grid a:nth-child(2)::after{content:"02";color:#9a78231c}
+.fit40.fc-home #studios .fc-studio-grid :is(p,h3,span,b){position:relative;z-index:1}
+.fit40.fc-home #studios .fc-studio-grid a p{font-size:12px;color:#48614d}
+.fit40.fc-home #studios .fc-studio-grid h3{
+  margin-top:clamp(24px,3.7vw,50px);font-size:clamp(26px,3vw,39px);
+  letter-spacing:-.05em;color:var(--flow-forest);
+}
+.fit40.fc-home #studios .fc-studio-grid a span{
+  margin-top:auto;color:#4c6452;font-size:14px;
+}
+.fit40.fc-home #studios .fc-studio-grid a b{
+  position:absolute;right:clamp(18px,2vw,28px);bottom:clamp(18px,2vw,28px);
+  display:grid;place-items:center;width:38px;height:38px;
+  border-radius:50%;background:var(--flow-gold);color:var(--flow-forest);
+}
+
+/* Finish the journey with a warm, inviting nutrition signpost and a deep footer. */
+.fit40.fc-home .fit-nut-entry{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:28px;min-height:230px;margin-block:clamp(20px,3vw,46px) clamp(45px,6vw,86px);
+  padding:clamp(27px,4.5vw,62px);border:1px solid #dbd0b6;
+  border-radius:23px;background:linear-gradient(115deg,#fff9e8,#f4ead4);
+  box-shadow:0 12px 35px #2537260e;
+}
+.fit40.fc-home .fit-nut-entry::before,
+.fit40.fc-home .fit-nut-entry::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+  border:1px solid #b9a35355;
+}
+.fit40.fc-home .fit-nut-entry::before{width:390px;height:390px;right:-145px;top:-130px}
+.fit40.fc-home .fit-nut-entry::after{width:290px;height:290px;right:-95px;top:-80px}
+.fit40.fc-home .fit-nut-entry h2{font-size:clamp(31px,3.6vw,49px)}
+.fit40.fc-home .fit-nut-entry h2+p{font-size:clamp(15px,1.35vw,18px);line-height:1.7}
+.fit40.fc-home .fit-nut-entry .fn-button{
+  position:relative;min-height:50px;padding-inline:23px;
+  background:var(--flow-gold);border-color:#a6882b;color:var(--flow-forest);
+  box-shadow:0 5px 15px #6e562522;
+}
+.fit40.fc-home .fit-nut-entry .fn-button:hover{background:#f5cf45}
+.fit40.fc-home .fc-footer{margin-top:0;background:var(--flow-forest);color:var(--flow-paper);border:0}
+.fit40.fc-home .fc-footer-inner{padding-block:clamp(46px,6vw,80px)}
+.fit40.fc-home .fc-footer .fc-brand,.fit40.fc-home .fc-footer nav strong{color:var(--flow-paper)}
+.fit40.fc-home .fc-footer :is(p,nav a){color:#cbdacb}
+.fit40.fc-home .fc-footer .fc-footline{border-color:#ffffff36;color:#bdcdbd}
+
+@media(max-width:1050px){
+  .fit40.fc-home #classes .class-card{min-height:230px}
+  .fit40.fc-home #week{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:740px){
+  .fit40.fc-home #classes,.fit40.fc-home .journal-row,.fit40.fc-home #studios{
+    padding-block:clamp(48px,9vw,70px);
+  }
+  .fit40.fc-home #classes .block-head,.fit40.fc-home .journal-row .block-head{display:block}
+  .fit40.fc-home #classes h2,.fit40.fc-home .journal-row h2{max-width:none}
+  .fit40.fc-home #classes .quiet,.fit40.fc-home .journal-row .quiet{margin-top:8px}
+  .fit40.fc-home #classes .class-grid{grid-auto-columns:clamp(160px,48%,230px)}
+  .fit40.fc-home #classes .class-card{min-height:240px}
+  .fit40.fc-home #classes .class-card span{padding:13px}
+  .fit40.fc-home #classes .class-card strong{font-size:17px}
+  .fit40.fc-home #week .week-grid{grid-auto-columns:minmax(155px,56%)}
+  .fit40.fc-home #week .week-card{min-height:138px}
+  .fit40.fc-home .journal-card{display:grid;grid-template-columns:35% minmax(0,1fr);min-height:135px}
+  .fit40.fc-home .journal-card img{height:100%;min-height:135px;aspect-ratio:auto}
+  .fit40.fc-home .journal-card div{padding:14px;gap:6px}
+  .fit40.fc-home .journal-card strong{font-size:15px}
+  .fit40.fc-home #about{grid-template-columns:minmax(0,1fr);gap:25px;padding-block:55px}
+  .fit40.fc-home #about .about-copy{order:1;padding:0}
+  .fit40.fc-home #about figure{order:2;justify-self:start;width:min(100%,440px)}
+  .fit40.fc-home #about figure img{height:220px;aspect-ratio:auto}
+  .fit40.fc-home #about .trust{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fit40.fc-home #studios .fc-studio-grid a{min-height:170px;padding:20px}
+  .fit40.fc-home #studios .fc-studio-grid h3{margin-top:26px;font-size:25px}
+  .fit40.fc-home .fit-nut-entry{grid-template-columns:minmax(0,1fr);gap:18px}
+  .fit40.fc-home .fit-nut-entry .fn-button{justify-self:start}
+}
+@media(max-width:480px){
+  .fit40.fc-home #about .trust{grid-template-columns:minmax(0,1fr);gap:6px}
+  .fit40.fc-home #about .trust li{padding-top:9px}
+  .fit40.fc-home #studios .fc-studio-grid{grid-template-columns:minmax(0,1fr)}
+  .fit40.fc-home #studios .fc-studio-grid a{min-height:175px}
+  .fit40.fc-home .journal-card img{min-height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fit40.fc-home #week .week-card{transition:none;transform:none!important}
+  .fit40.fc-home #about figure{transform:none}
+}
