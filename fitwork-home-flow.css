@@ -159,3 +159,67 @@
   .fit40.fc-home main>:not(.hero) :is(.pill,.class-card,.journal-card,.fc-studio-grid a){transform:none!important}
   .fit40.fc-home :is(.class-card,.journal-card) img{transform:none!important}
 }
+
+/* A calmer, more generous frame for the approved hero. Its height follows the copy. */
+.fit40.fc-home .hero{
+  aspect-ratio:auto;
+  min-height:clamp(545px,43vw,660px);
+  box-shadow:0 20px 58px #24352413,0 2px 9px #2435240c;
+}
+.fit40.fc-home .hero-copy{
+  max-width:min(54%,650px);
+  padding-block:clamp(48px,5.3vw,78px);
+}
+.fit40.fc-home .hero-photo img{
+  transform:translate3d(0,var(--fw-hero-y,0px),0) scale(1.055);
+}
+.fit40.fc-home .hero::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 48% 82% at 0% 85%,#fff9e052,transparent 80%);
+}
+.fit40.fc-home .fc-header::after{
+  content:"";position:absolute;inset:auto 0 0;height:2px;
+  background:var(--flow-gold);transform:scaleX(var(--fw-scroll-progress,0));
+  transform-origin:left center;pointer-events:none;
+}
+.fit40.fc-home .class-card{aspect-ratio:1.16}
+.fit40.fc-home .class-card img{object-position:center 38%}
+.fit40.fc-home .journal-row{position:relative}
+.fit40.fc-home .journal-row::before{
+  content:"";position:absolute;inset:5% -4% 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 28% 75% at 92% 50%,#ffde5920,transparent 80%);
+}
+.fit40.fc-home main :is(.editorial-row,.about,.fc-locations) .kicker{font-size:clamp(11px,.84vw,13px)}
+.fit40.fc-home .class-card small{font-size:11px}
+.fit40.fc-home .fc-studio-grid a p{font-size:11px}
+.fit40.fc-home #week p:not(.kicker){font-size:15px}
+.fit40.fc-home #week .week-card :is(small,time){font-size:12px}
+@media(max-width:1050px) and (min-width:641px){
+  .fit40.fc-home .hero-copy{max-width:62%;padding-inline-end:14px}
+}
+@media(max-width:640px){
+  .fit40.fc-home .hero{min-height:0;box-shadow:0 12px 30px #24352412}
+  .fit40.fc-home .hero-copy{max-width:none;padding:23px 13px 20px}
+  .fit40.fc-home .class-card{aspect-ratio:1.08}
+  .fit40.fc-home .class-card small{font-size:10px}
+  .fit40.fc-home .fc-studio-grid a p{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .fit40.fc-home .hero-copy > :is(.kicker,h1,.intro,.locations,.actions),
+  .fit40.fc-home .hero-copy > p:not(.kicker):not(.intro){
+    animation:fw-hero-enter .85s var(--flow-ease) both;
+  }
+  .fit40.fc-home .hero-copy > h1{animation-delay:.06s}
+  .fit40.fc-home .hero-copy > .intro{animation-delay:.13s}
+  .fit40.fc-home .hero-copy > p:not(.kicker):not(.intro){animation-delay:.19s}
+  .fit40.fc-home .hero-copy > .locations{animation-delay:.26s}
+  .fit40.fc-home .hero-copy > .actions{animation-delay:.33s}
+}
+@keyframes fw-hero-enter{
+  from{opacity:.65;transform:translate3d(0,14px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .fit40.fc-home .hero-photo img{transform:none!important}
+  .fit40.fc-home .hero-copy > *{animation:none!important}
+}
