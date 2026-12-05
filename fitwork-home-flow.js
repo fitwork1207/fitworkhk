@@ -10,9 +10,15 @@
       menu.querySelector('summary')?.focus();
     }
   });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let pending = false;
   const update = () => {
     header.toggleAttribute('data-scrolled', window.scrollY > 18);
+    if (reduce.matches) header.style.removeProperty('--fw-scroll-progress');
+    else {
+      const distance = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      header.style.setProperty('--fw-scroll-progress', Math.min(1, scrollY / distance).toFixed(4));
+    }
     pending = false;
   };
   window.addEventListener('scroll', () => {
@@ -23,25 +29,36 @@
   }, {passive:true});
   update();
   const band = document.querySelector('.fc-facts');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   if (!band || !('IntersectionObserver' in window)) return;
 
+  const hero = document.querySelector('.hero');
   let travelFrame = 0;
   let bandInView = false;
+  let heroInView = false;
   const move = () => {
     travelFrame = 0;
     if (reduce.matches || document.hidden) return;
-    const distance = window.innerHeight - band.getBoundingClientRect().top;
-    if (bandInView) band.style.setProperty('--fw-band-x', (-Math.max(0, distance) * .23 % 264).toFixed(2) + 'px');
+    if (bandInView) {
+      const distance = innerHeight - band.getBoundingClientRect().top;
+      band.style.setProperty('--fw-band-x', (-Math.max(0, distance) * .23 % 264).toFixed(2) + 'px');
+    }
+    if (heroInView && hero) {
+      const shift = Math.max(-16, Math.min(22, -hero.getBoundingClientRect().top * .05));
+      hero.style.setProperty('--fw-hero-y', shift.toFixed(2) + 'px');
+    }
   };
   const queueMotion = () => {
-    if (!travelFrame && !reduce.matches && bandInView) travelFrame = requestAnimationFrame(move);
+    if (!travelFrame && !reduce.matches && (bandInView || heroInView)) travelFrame = requestAnimationFrame(move);
   };
   const visibility = new IntersectionObserver(entries => {
-    bandInView = entries.some(entry => entry.isIntersecting);
+    for (const entry of entries) {
+      if (entry.target === band) bandInView = entry.isIntersecting;
+      else if (entry.target === hero) heroInView = entry.isIntersecting;
+    }
     queueMotion();
   });
   visibility.observe(band);
+  if (hero) visibility.observe(hero);
   addEventListener('scroll', queueMotion, {passive:true});
   addEventListener('resize', queueMotion, {passive:true});
   document.addEventListener('visibilitychange', queueMotion);
@@ -87,9 +104,11 @@
       if (travelFrame) cancelAnimationFrame(travelFrame);
       travelFrame = 0;
       band.style.removeProperty('--fw-band-x');
+      hero?.style.removeProperty('--fw-hero-y');
       for (const animation of running.values()) animation.cancel();
       running.clear();
     } else queueMotion();
+    update();
   };
   if (reduce.addEventListener) reduce.addEventListener('change', onPreference);
   else reduce.addListener(onPreference);
